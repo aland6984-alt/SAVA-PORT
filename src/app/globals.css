@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Design tokens — ported from the original SAVA prototype's cinematic /
+   glassmorphism theme. Dark is the default; .theme-light overrides below.
+   --------------------------------------------------------------------- */
+:root {
+  --bg-1: #171c3c;
+  --bg-2: #0c1024;
+  --bg-3: #090c1a;
+  --purple-glow: rgba(139, 92, 246, 0.18);
+  --blue-glow: rgba(56, 189, 248, 0.1);
+
+  --text: #eef1fa;
+  --muted: #9aa5c4;
+  --muted-2: #aeb7d4;
+  --placeholder: #5d6786;
+
+  --purple: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --eyebrow: #a78bfa;
+  --sky: #38bdf8;
+  --emerald: #34d399;
+  --amber: #f59e0b;
+  --danger: #ef4444;
+
+  --card-bg: rgba(13, 16, 34, 0.55);
+  --border: rgba(255, 255, 255, 0.14);
+  --input-bg: rgba(8, 11, 24, 0.6);
+  --ghost-bg: rgba(255, 255, 255, 0.05);
+  --ghost-bg-hover: rgba(255, 255, 255, 0.1);
+}
+
+.theme-light {
+  --text: #1b2140;
+  --muted: #6b7493;
+  --muted-2: #4b5278;
+  --placeholder: #8b93b8;
+
+  --card-bg: #ffffff;
+  --border: rgba(20, 28, 60, 0.14);
+  --input-bg: #f3f4fa;
+  --ghost-bg: rgba(20, 28, 60, 0.05);
+  --ghost-bg-hover: rgba(20, 28, 60, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: radial-gradient(900px 500px at 80% -10%, var(--purple-glow), transparent 60%),
+    radial-gradient(700px 500px at -10% 10%, var(--blue-glow), transparent 55%),
+    linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+}
+
+.theme-light body {
+  background: linear-gradient(165deg, #eef1fb 0%, #e0e5f4 100%);
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------
+   Typography
+   --------------------------------------------------------------------- */
+.h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 6px;
+}
+
+.h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin: 0 0 6px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+.info-text {
+  color: var(--sky);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Cinematic background (landing + auth screens)
+   --------------------------------------------------------------------- */
+.cine {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #070a16;
+}
+
+.cine-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.cine-slide.on {
+  opacity: 1;
+  animation: kenburns 7.5s ease-out;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.13);
+  }
+}
+
+.cine-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1200px 700px at 50% 25%, rgba(30, 34, 80, 0.3), transparent 70%),
+    linear-gradient(180deg, rgba(7, 10, 22, 0.74) 0%, rgba(7, 10, 22, 0.8) 45%, rgba(9, 12, 26, 0.95) 100%);
+}
+
+/* ---------------------------------------------------------------------
+   Glassmorphism cards
+   --------------------------------------------------------------------- */
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 22px;
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+.rise {
+  animation: rise 0.8s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.5);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.08s, filter 0.15s;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-lg {
+  padding: 16px 28px;
+  font-size: 16px;
+}
+
+.btn-ghost {
+  background: var(--ghost-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  color: var(--muted-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-ghost:hover {
+  background: var(--ghost-bg-hover);
+}
+
+.btn-icon {
+  padding: 9px 11px;
+  line-height: 1;
+}
+
+.seg-group {
+  display: flex;
+  gap: 8px;
+}
+
+.seg {
+  flex: 1;
+  background: var(--ghost-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--muted-2);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.seg.on {
+  color: var(--purple);
+  border-color: var(--purple);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+/* ---------------------------------------------------------------------
+   Forms
+   --------------------------------------------------------------------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+
+.input {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* ---------------------------------------------------------------------
+   Role pill
+   --------------------------------------------------------------------- */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   Language switcher
+   --------------------------------------------------------------------- */
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--ghost-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lang-btn.on {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+   Logo
+   --------------------------------------------------------------------- */
+.logo-img {
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(49, 46, 129, 0.5);
+  object-fit: cover;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------------------
+   Landing
+   --------------------------------------------------------------------- */
+.landing {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.landing-topbar {
+  position: absolute;
+  top: 24px;
+  inset-inline-end: 24px;
+  z-index: 2;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 480px;
+}
+
+.landing-title {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.landing-tagline {
+  margin: 0 0 10px;
+}
+
+/* ---------------------------------------------------------------------
+   Auth shell (login / signup)
+   --------------------------------------------------------------------- */
+.auth-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.auth-topbar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6vh;
+}
+
+.auth-switch {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------
+   Portal (signed-in shell)
+   --------------------------------------------------------------------- */
+.portal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: rgba(13, 16, 34, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-light .topbar {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-content {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px;
+}
